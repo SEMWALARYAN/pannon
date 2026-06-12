@@ -1,0 +1,134 @@
+.nav {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background-color: var(--obsidian-bg) !important;
+  border-bottom: 1px solid var(--pannon-border) !important;
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-radius: 0px !important;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 100;
+}
+
+.logoGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logoCircle {
+  width: 28px;
+  height: 28px;
+  background-color: var(--pannon-gold);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--obsidian-bg);
+}
+
+.logoText {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-white);
+  letter-spacing: 0.5px;
+}
+
+.navLinks {
+  display: flex;
+  gap: 8px;
+}
+
+.navBtn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 8px 18px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+}
+
+.navBtn:hover {
+  color: var(--text-white);
+}
+
+.navBtn.active {
+  color: var(--pannon-gold);
+  border-bottom: 2px solid var(--pannon-gold);
+  margin-bottom: -14px; /* align with bottom border */
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.profileGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  font-family: var(--font-mono);
+}
+
+.username {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-white);
+  line-height: 1.2;
+}
+
+.userRole {
+  font-size: 10px;
+  color: var(--pannon-play);
+  font-weight: 600;
+}
+
+.logoutBtn {
+  background: transparent;
+  border: 1px solid var(--pannon-border);
+  border-radius: 2px;
+  color: var(--text-secondary);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.logoutBtn:hover {
+  background: var(--obsidian-hover);
+  color: var(--text-white);
+  border-color: var(--pannon-border-hover);
+}
+
+@media (max-width: 768px) {
+  .logoText, .userInfo, .navBtn span {
+    display: none;
+  }
+  .nav {
+    padding: 10px 16px;
+  }
+}

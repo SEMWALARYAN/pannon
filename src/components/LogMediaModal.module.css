@@ -1,0 +1,248 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(7, 7, 9, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal {
+  width: 100%;
+  max-width: 620px;
+  background-color: var(--obsidian-card);
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  border-radius: 4px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--pannon-border);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.header h2 {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-white);
+  letter-spacing: 0.5px;
+}
+
+.closeBtn {
+  background: transparent;
+  border: 1px solid var(--pannon-border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  transition: all 0.15s ease;
+}
+
+.closeBtn:hover {
+  color: var(--text-white);
+  border-color: var(--pannon-gold);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.preselectedInfo {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--pannon-border);
+  padding: 12px;
+  border-radius: 2px;
+}
+
+.preselectedInfo h3 {
+  font-size: 14px;
+  color: var(--text-primary);
+  font-weight: 550;
+  font-family: var(--font-serif);
+}
+
+.preselectedInfo strong {
+  color: var(--pannon-gold);
+}
+
+.preselectedInfo p {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  margin-top: 2px;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inputGroup label {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.helperText {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: -2px;
+}
+
+.typeSelector {
+  display: flex;
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--pannon-border);
+  padding: 2px;
+  border-radius: 2px;
+}
+
+.typeBtn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 11px;
+  padding: 6px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.activeType {
+  background-color: var(--pannon-gold);
+  color: var(--obsidian-bg);
+}
+
+/* Thumbs Up/Down recommend bar */
+.recommendBlock {
+  display: flex;
+  gap: 12px;
+}
+
+.recommendBtn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  background-color: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--pannon-border);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border-radius: 2px;
+}
+
+.recommendBtn:hover {
+  border-color: var(--pannon-border-hover);
+  color: var(--text-white);
+}
+
+.activeYes {
+  background-color: rgba(16, 185, 129, 0.1);
+  border-color: var(--pannon-play);
+  color: var(--pannon-play);
+}
+
+.activeNo {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-color: var(--pannon-error);
+  color: var(--pannon-error);
+}
+
+/* Stars Rating */
+.starsContainer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.starBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.starIcon {
+  transition: all 0.1s ease;
+}
+
+.ratingLabel {
+  font-size: 12px;
+  color: var(--pannon-gold);
+  font-weight: 700;
+  margin-left: 6px;
+}
+
+.favoriteBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px dashed var(--pannon-border);
+  padding: 10px 16px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: all 0.15s ease;
+  border-radius: 2px;
+}
+
+.favoriteBtn:hover {
+  background-color: var(--obsidian-hover);
+  color: var(--text-white);
+  border-color: var(--pannon-border-hover);
+}
+
+.favoriteActive {
+  background-color: var(--pannon-gold-glow);
+  border-color: var(--pannon-gold);
+  color: var(--pannon-gold);
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid var(--pannon-border);
+  padding-top: 16px;
+}
+
+textarea.pannon-input {
+  resize: vertical;
+}

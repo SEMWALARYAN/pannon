@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  /* Pannon Obsidian & Gold Leaf Palette */
+  --obsidian-bg: #070709;         /* Pure dark obsidian base */
+  --obsidian-card: #0e1013;       /* Steel slate card */
+  --obsidian-hover: #16181d;
+  
+  --pannon-gold: #d9a04a;         /* High-end warm brass gold */
+  --pannon-gold-hover: #f1bc68;
+  --pannon-gold-glow: rgba(217, 160, 74, 0.12);
+  --pannon-border: #1a1c22;
+  --pannon-border-hover: #2e313b;
+  
+  --pannon-play: #10b981;         /* Emerald play color */
+  --pannon-play-hover: #059669;
+  --pannon-info: #0284c7;          /* Info blue */
+  --pannon-error: #ef4444;        /* Crimson */
+  
+  --text-white: #f5f4f0;
+  --text-primary: #cdcac3;
+  --text-secondary: #8e9099;
+  --text-muted: #53545b;
+  
+  --font-serif: 'Merriweather', Georgia, serif;
+  --font-mono: 'JetBrains Mono', Courier, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--obsidian-bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  /* Premium carbon diagonal fine lines pattern */
+  background-image: 
+    radial-gradient(circle at 5% 5%, rgba(217, 160, 74, 0.04) 0%, transparent 30%),
+    radial-gradient(circle at 95% 95%, rgba(16, 185, 129, 0.02) 0%, transparent 35%);
+  background-attachment: fixed;
+}
+
+/* Headers style: Serif with high-end personality */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--text-white);
+  letter-spacing: -0.01em;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--obsidian-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pannon-border);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pannon-gold);
+}
+
+/* Premium Pannon Custom Card (Obsidian & Gold) */
+.pannon-card {
+  background: var(--obsidian-card);
+  border: 1px solid var(--pannon-border);
+  border-radius: 4px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.pannon-card:hover {
+  border-color: var(--pannon-border-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 10px rgba(217, 160, 74, 0.05);
+}
+
+.pannon-input {
+  background: #0b0c0f;
+  border: 1px solid var(--pannon-border);
+  color: var(--text-white);
+  padding: 10px 14px;
+  font-size: 13px;
+  outline: none;
+  font-family: var(--font-sans);
+  border-radius: 2px;
+  transition: all 0.15s ease;
+}
+
+.pannon-input:focus {
+  border-color: var(--pannon-gold);
+  background: #0c0e12;
+  box-shadow: 0 0 8px var(--pannon-gold-glow);
+}
+
+/* Pannon Emerald Button (Play/Read/Listen) */
+.btn-pannon-play {
+  background-color: var(--pannon-play);
+  color: var(--obsidian-bg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+}
+
+.btn-pannon-play:hover {
+  background-color: var(--pannon-play-hover);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-pannon-play:active {
+  transform: translateY(1px);
+}
+
+/* Pannon Gold Accent Button */
+.btn-pannon-gold {
+  background-color: transparent;
+  color: var(--pannon-gold);
+  border: 1px solid var(--pannon-gold);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.btn-pannon-gold:hover {
+  background-color: var(--pannon-gold-glow);
+  color: var(--pannon-gold-hover);
+  border-color: var(--pannon-gold-hover);
+  box-shadow: 0 0 12px rgba(217, 160, 74, 0.15);
+}
+
+/* Pannon Muted Button */
+.btn-pannon-muted {
+  background: #15171b;
+  color: var(--text-primary);
+  border: 1px solid var(--pannon-border);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 20px;
+  border-radius: 2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.btn-pannon-muted:hover {
+  background: var(--obsidian-hover);
+  border-color: var(--pannon-border-hover);
+  color: var(--text-white);
+}
+
+/* Tag classification badges */
+.pannon-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--pannon-gold);
+  background-color: rgba(217, 160, 74, 0.05);
+  border: 1px solid rgba(217, 160, 74, 0.2);
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+/* Animations */
+@keyframes pannonReveal {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-pannon-reveal {
+  animation: pannonReveal 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Typewriter layout for typography */
+.editorial-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.5;
+  border-left: 2px solid var(--pannon-gold);
+  padding-left: 12px;
+  color: var(--text-primary);
+}

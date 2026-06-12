@@ -1,0 +1,706 @@
+/* --- MOVIE VIDEO OVERLAY --- */
+.videoOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+}
+
+.videoHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2010;
+  color: #fff;
+  font-family: var(--font-mono);
+}
+
+.videoHeader h3 {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--pannon-gold);
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+.videoHeader h2 {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: var(--font-serif);
+}
+
+.videoWrapper {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+.videoElement {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.closeBtn {
+  background: transparent;
+  border: 1px solid var(--pannon-border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.closeBtn:hover {
+  color: #fff;
+  border-color: var(--pannon-gold);
+  background: var(--obsidian-hover);
+}
+
+/* Bookmark prompt Overlay */
+.promptOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 2050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.promptBox {
+  max-width: 480px;
+  width: 100%;
+  padding: 32px;
+  background-color: var(--obsidian-card);
+  text-align: center;
+}
+
+.promptBox h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  color: var(--text-white);
+  font-family: var(--font-serif);
+}
+
+.promptBox p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.promptBox strong {
+  color: var(--pannon-gold);
+}
+
+.promptBtns {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* Video Control bar */
+.cinematicControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;
+  background-color: var(--obsidian-bg);
+  border-top: 1px solid var(--pannon-border);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.cinematicLeft,
+.cinematicRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.retroSelect {
+  background-color: #15171b;
+  border: 1px solid var(--pannon-border);
+  color: var(--text-white);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 8px;
+  outline: none;
+  cursor: pointer;
+}
+
+/* --- EPUB BOOK READER OVERLAY --- */
+.bookOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.darkTheme {
+  background-color: #0b0c0d;
+  color: #bbb8b0;
+}
+
+.sepiaTheme {
+  background-color: #f4ecd8;
+  color: #433422;
+}
+
+.lightTheme {
+  background-color: #faf9f5;
+  color: #1f1d1a;
+}
+
+.bookHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;
+  border-bottom: 1px solid var(--pannon-border);
+}
+
+.sepiaTheme .bookHeader { border-bottom-color: rgba(92, 64, 51, 0.15); }
+.lightTheme .bookHeader { border-bottom-color: rgba(0, 0, 0, 0.08); }
+
+.bookMeta {
+  display: flex;
+  flex-direction: column;
+}
+
+.bookTitle {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 15px;
+  color: inherit;
+}
+
+.bookAuthor {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.bookControls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.controlGroup {
+  display: flex;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--pannon-border);
+  padding: 2px;
+  border-radius: 4px;
+}
+
+.sepiaTheme .controlGroup {
+  background: rgba(92, 64, 51, 0.05);
+  border-color: rgba(92, 64, 51, 0.15);
+}
+
+.lightTheme .controlGroup {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.controlBtn {
+  background: transparent;
+  border: none;
+  color: inherit;
+  opacity: 0.6;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  width: 38px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.1s ease;
+}
+
+.controlBtn:hover {
+  opacity: 1;
+}
+
+.activeControl {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--pannon-gold);
+}
+
+.sepiaTheme .activeControl {
+  background: rgba(92, 64, 51, 0.12);
+  color: var(--accent-rust);
+}
+
+.lightTheme .activeControl {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.bookmarkActionBtn {
+  background-color: transparent;
+  border: 1px solid currentColor;
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 6px 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bookmarkActionBtn:hover {
+  background: rgba(0,0,0,0.03);
+}
+
+.darkTheme .bookmarkActionBtn:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+.bookOverlay .closeBtn {
+  color: inherit;
+  border-color: currentColor;
+  opacity: 0.6;
+}
+
+.bookOverlay .closeBtn:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.darkTheme .closeBtn:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.bookBody {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+.bookPageCard {
+  max-width: 660px;
+  width: 100%;
+  padding: 40px 48px 40px 72px;
+  border-radius: 4px;
+}
+
+.bookPageCard h3 {
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  font-family: var(--font-serif);
+}
+
+.bookPageCard p {
+  font-family: inherit;
+}
+
+.fontSerif { font-family: var(--font-serif) !important; }
+.fontSans { font-family: sans-serif !important; }
+.fontMono { font-family: var(--font-mono) !important; }
+
+.fontSm { font-size: 13px; line-height: 28px !important; }
+.fontMd { font-size: 16px; line-height: 28px !important; }
+.fontLg { font-size: 20px; line-height: 36px !important; }
+
+.bookFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;
+  border-top: 1px solid var(--pannon-border);
+  font-family: var(--font-mono);
+}
+
+.sepiaTheme .bookFooter { border-top-color: rgba(92, 64, 51, 0.15); }
+.lightTheme .bookFooter { border-top-color: rgba(0, 0, 0, 0.08); }
+
+.pageBtn {
+  background: transparent;
+  border: 1px solid currentColor;
+  color: inherit;
+  font-weight: 700;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  transition: all 0.1s ease;
+}
+
+.pageBtn:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.darkTheme .pageBtn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.pageBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.bookStats {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pageNum {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.wordCounter {
+  font-size: 9px;
+  opacity: 0.6;
+}
+
+/* --- PERSISTENT FLOATING MUSIC TRAY --- */
+.musicTray {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 440px;
+  padding: 14px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--obsidian-card) !important;
+  border-radius: 4px !important;
+  border: 1px solid var(--pannon-border) !important;
+}
+
+.musicInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 140px;
+  flex: 1;
+}
+
+.vinylWrapper {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 2px 2px 0px #000;
+  background: #000;
+  border: 1px solid #000;
+}
+
+.rotating {
+  animation: rotateVinyl 8s infinite linear;
+}
+
+.vinylArt {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+}
+
+.vinylCenter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background: #0b0c0d;
+  border: 1.5px solid var(--pannon-gold);
+  border-radius: 50%;
+}
+
+.musicTitles {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: var(--font-mono);
+}
+
+.musicTitles h4 {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 2px;
+}
+
+.musicTitles p {
+  font-size: 10px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.musicControls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1.4;
+  font-family: var(--font-mono);
+}
+
+.controlButtons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.subBtn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 2px;
+}
+
+.subBtn:hover {
+  color: var(--text-white);
+}
+
+.playPauseBtn {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  border: none;
+  background: var(--pannon-gold);
+  color: var(--obsidian-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.playPauseBtn:hover {
+  background-color: var(--pannon-gold-hover);
+}
+
+.progressBarWrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.timeLabel {
+  font-size: 9px;
+  color: var(--text-muted);
+  width: 20px;
+  text-align: center;
+}
+
+.progressTrack {
+  flex-grow: 1;
+  height: 3px;
+  background: #15171c;
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  background: var(--pannon-gold);
+}
+
+/* EQ Waveform visualizer */
+.eqWave {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 18px;
+  width: 22px;
+  padding-bottom: 2px;
+}
+
+.eqBar {
+  width: 2px;
+  height: 2px;
+  background-color: var(--pannon-gold);
+  border-radius: 1px;
+}
+
+.eqAnim1 { animation: eqJump 0.6s infinite ease-in-out alternate; }
+.eqAnim2 { animation: eqJump 0.4s infinite ease-in-out alternate 0.15s; }
+.eqAnim3 { animation: eqJump 0.8s infinite ease-in-out alternate 0.3s; }
+.eqAnim4 { animation: eqJump 0.5s infinite ease-in-out alternate 0.08s; }
+
+.musicVolume {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.volIcon {
+  color: var(--text-muted);
+}
+
+.volTrack {
+  width: 36px;
+  height: 2px;
+  background: #15171c;
+}
+
+.volBar {
+  height: 100%;
+  background: var(--text-secondary);
+}
+
+.musicTray .closeBtn {
+  color: var(--text-muted);
+  width: 20px;
+  height: 20px;
+  border: none;
+}
+
+.musicTray .closeBtn:hover {
+  color: var(--text-white);
+  background: rgba(255,255,255,0.05);
+}
+
+/* --- ARCADE GAME OVERLAY --- */
+.gameOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #070709;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+}
+
+.gameHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;
+  background-color: var(--obsidian-card);
+  border-bottom: 1px solid var(--pannon-border);
+  color: #fff;
+  font-family: var(--font-mono);
+}
+
+.gameMeta h3 {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--pannon-gold);
+  letter-spacing: 1.5px;
+  margin-bottom: 4px;
+}
+
+.gameMeta h2 {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: var(--font-serif);
+}
+
+.gameWrapper {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.mockGameCard {
+  max-width: 480px;
+  width: 100%;
+  padding: 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.gamepadIcon {
+  color: var(--pannon-gold);
+  animation: pulseGamepad 2s infinite ease-in-out;
+}
+
+.mockGameCard p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+@keyframes rotateVinyl {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes eqJump {
+  from { height: 2px; }
+  to { height: 16px; }
+}
+
+@keyframes pulseGamepad {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .musicTray {
+    width: calc(100% - 32px);
+    bottom: 16px;
+    right: 16px;
+  }
+  .eqWave, .musicVolume {
+    display: none;
+  }
+}

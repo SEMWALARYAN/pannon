@@ -1,0 +1,125 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0c0d0e;
+  padding: 24px;
+  background-image: 
+    linear-gradient(rgba(36, 39, 45, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 39, 45, 0.2) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  padding: 40px;
+  background-color: #121417;
+  border: 1px solid #24272d;
+  border-radius: 4px;
+  box-shadow: 6px 6px 0px #000;
+  position: relative;
+}
+
+/* Red vintage slip border on the left */
+.card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background-color: var(--accent-rust);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.logoCircle {
+  width: 54px;
+  height: 54px;
+  background-color: var(--primary);
+  border: 2px solid #000;
+  color: #000;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  box-shadow: 2px 2px 0px #000;
+}
+
+.logoIcon {
+  font-size: 26px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+}
+
+.header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+}
+
+.header p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.errorBanner {
+  background: rgba(194, 65, 12, 0.1);
+  border: 1px dashed var(--accent-rust);
+  color: #f97316;
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  text-align: center;
+  font-family: var(--font-mono);
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inputGroup label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: var(--font-mono);
+}
+
+.footer {
+  text-align: center;
+  margin-top: 28px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+
+.footer a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.footer a:hover {
+  color: #f59e0b;
+  text-decoration: underline;
+}
